@@ -90,7 +90,7 @@ export default function About() {
           <h1>Hello!</h1>
 
           <p>
-            Hi, my name is <span>Saurabh Tiwari</span>, an aspiring software
+            Hi, my name is <span>Shubhi</span>, an aspiring software
             engineer based in India, dedicated to crafting clean, functional,
             and highly scalable full-stack applications.
           </p>

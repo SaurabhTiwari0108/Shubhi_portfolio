@@ -24,7 +24,7 @@ useEffect(() => {
   return (
     <nav className="navbar" ref={navRef}>
       <div className="logo">
-        Saurabh <span>Tiwari</span>
+        Shubhi <span></span>
       </div>
 
       <ul className="nav-links">

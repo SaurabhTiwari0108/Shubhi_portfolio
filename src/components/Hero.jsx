@@ -3,7 +3,7 @@ import { gsap } from "gsap";
 import "./Hero.css";
 
 import heroVideo from "../assets/Hero.mp4";
-import resumePdf from "../assets/Saurabh_Tiwari_Resume.pdf";
+import resumePdf from "../assets/Shubhi.pdf";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
   }, []);
 
   // GSAP ANIMATION
-  useEffect(() => { 
+  useEffect(() => {
     const ctx = gsap.context(() => {
 
       gsap.from(".left > *", {
@@ -86,12 +86,12 @@ export default function Hero() {
 
       <div className="social-icons">
         <div>
-          <a href="https://github.com/SaurabhTiwari0108" target="_blank" rel="noopener noreferrer">
+          <a href="https://github.com/Shubhi2006" target="_blank" rel="noopener noreferrer">
             <FaGithub />
           </a>
         </div>
         <div>
-          <a href="https://www.linkedin.com/in/saurabh-tiwari8778/" target="_blank" rel="noopener noreferrer">
+          <a href="https://www.linkedin.com/in/shubhi-shukla-78740b343/" target="_blank" rel="noopener noreferrer">
             <FaLinkedin />
           </a>
         </div>
@@ -122,11 +122,11 @@ export default function Hero() {
       <div className="hero-content">
 
         <div className="left" ref={leftRef}>
- 
+
           <p className="intro">Hi, I'm</p>
 
           <h1>
-            Saurabh Tiwari
+            Shubhi
             <span>Full Stack Developer</span>
           </h1>
 
@@ -142,7 +142,7 @@ export default function Hero() {
               <button className="secondary">Contact Me</button>
             </a>
 
-            <a href={resumePdf} download="Saurabh_Tiwari_Resume.pdf">
+            <a href={resumePdf} download="Shubhi_Resume.pdf">
               <button className="resume">Download Resume</button>
             </a>
           </div>
