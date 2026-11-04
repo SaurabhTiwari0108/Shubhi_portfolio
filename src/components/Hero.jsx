@@ -1,129 +1,98 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import "./Hero.css";
 
-import heroVideo from "../assets/Hero.mp4";
+import profileImg from "../assets/Profile.png";
 import resumePdf from "../assets/Shubhi.pdf";
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaCode, FaRocket } from "react-icons/fa";
 
 export default function Hero() {
-  const title = useRef(null);
-  const subtitle = useRef(null);
-  const buttons = useRef(null);
-  const playBtn = useRef(null);
-  const videoRef = useRef(null);
-  const blurVideoRef = useRef(null);
+  const heroRef = useRef(null);
   const leftRef = useRef(null);
+  const rightRef = useRef(null);
 
-  const [playing, setPlaying] = useState(false);
-  const hasAnimated = useRef(false);
-
-  // ENSURE VIDEO STARTS PAUSED
-  useEffect(() => {
-    const video = videoRef.current;
-    const blurVideo = blurVideoRef.current;
-    if (video) video.pause();
-    if (blurVideo) blurVideo.pause();
-    setPlaying(false);
-  }, []);
-
-  // GSAP ANIMATION
+  // GSAP ENTRANCE ANIMATIONS
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Social icons entrance
+      gsap.from(".social-icons > *", {
+        x: -80,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 1.2,
+        ease: "power3.out",
+      });
 
+      // Left text entrance
       gsap.from(".left > *", {
-        y: 60,
+        y: 50,
+        opacity: 0,
+        stagger: 0.18,
+        duration: 1.1,
+        ease: "power3.out",
+      });
+
+      // Profile showcase entrance
+      gsap.from(".profile-card-wrapper", {
+        scale: 0.8,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power3.out",
+      });
+
+      // Floating badges pop-in
+      gsap.from(".floating-badge", {
+        scale: 0.6,
+        y: 25,
         opacity: 0,
         stagger: 0.2,
-        duration: 1,
-        ease: "power4.out",
+        duration: 0.9,
+        delay: 0.4,
+        ease: "back.out(1.8)",
       });
-      gsap.from(".social-icons > *", {
-        x: -100,
-        opacity: 0,
-
-        duration: 2.5,
-        ease: "power4.out",
-      });
-      gsap.from(".right > *", {
-
-        opacity: 0,
-
-        duration: 2,
-        scale: 0.5,
-        ease: "power4.out",
-      });
-      gsap.from(videoRef.current, {
-        scale: 1.2,
-        opacity: 0,
-        duration: 1.5,
-        ease: "power3.out"
-      });
-
-    });
+    }, heroRef);
 
     return () => ctx.revert();
   }, []);
-  // PLAY / PAUSE TOGGLE
-  const toggleVideo = () => {
-    const video = videoRef.current;
-    const blurVideo = blurVideoRef.current;
-    if (!video) return;
-
-    if (video.paused) {
-      video.play();
-      if (blurVideo) blurVideo.play();
-      setPlaying(true);
-    } else {
-      video.pause();
-      if (blurVideo) blurVideo.pause();
-      setPlaying(false);
-    }
-  };
 
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" ref={heroRef}>
+      {/* AESTHETIC BACKGROUND GLOWS & GRID */}
+      <div className="hero-bg-glow glow-red"></div>
+      <div className="hero-bg-glow glow-purple"></div>
+      <div className="hero-bg-grid"></div>
 
+      {/* FIXED SOCIAL ICONS */}
       <div className="social-icons">
         <div>
-          <a href="https://github.com/Shubhi2006" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://github.com/Shubhi2006"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub Profile"
+          >
             <FaGithub />
           </a>
         </div>
         <div>
-          <a href="https://www.linkedin.com/in/shubhi-shukla-78740b343/" target="_blank" rel="noopener noreferrer">
+          <a
+            href="https://www.linkedin.com/in/shubhi-shukla-78740b343/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn Profile"
+          >
             <FaLinkedin />
           </a>
         </div>
       </div>
 
-      {/* BACKGROUND VIDEO BLURRED */}
-      <video
-        ref={blurVideoRef}
-        loop
-        playsInline
-        muted
-        className="hero-video-blur"
-      >
-        <source src={heroVideo} type="video/mp4" />
-      </video>
-
-      {/* FOREGROUND VIDEO CONTAINED */}
-      <video
-        ref={videoRef}
-        loop
-        playsInline
-        className="hero-video"
-      >
-        <source src={heroVideo} type="video/mp4" />
-      </video>
-
-      {/* HERO CONTENT */}
+      {/* HERO MAIN CONTAINER */}
       <div className="hero-content">
-
+        {/* LEFT TEXT CONTENT */}
         <div className="left" ref={leftRef}>
-
-          <p className="intro">Hi, I'm</p>
+          <div className="intro-badge">
+            <span className="sparkle">✦</span> Welcome to my portfolio
+          </div>
 
           <h1>
             Shubhi
@@ -131,7 +100,9 @@ export default function Hero() {
           </h1>
 
           <p>
-            I build scalable web applications using React and backend technologies, combining them with AI to deliver smart and user-friendly experiences.
+            I build scalable web applications using React and backend
+            technologies, combining them with AI to deliver smart and
+            user-friendly experiences.
           </p>
 
           <div className="buttons">
@@ -141,28 +112,62 @@ export default function Hero() {
             <a href="#contact">
               <button className="secondary">Contact Me</button>
             </a>
-
             <a href={resumePdf} download="Shubhi_Resume.pdf">
               <button className="resume">Download Resume</button>
             </a>
           </div>
-
         </div>
 
-        <div className="right">
-          <button
-            ref={playBtn}
-            className="playButton"
-            onClick={toggleVideo}
-          >
-            {playing ? "❚❚" : "▶"}
-          </button>
-        </div>
+        {/* RIGHT AESTHETIC PROFILE SHOWCASE */}
+        <div className="right" ref={rightRef}>
+          <div className="profile-container">
+            {/* Ambient Animated Rings */}
+            <div className="profile-ring ring-outer"></div>
+            <div className="profile-ring ring-inner"></div>
 
+            {/* Glowing Profile Card */}
+            <div className="profile-card-wrapper">
+              <div className="profile-card">
+                <div className="profile-img-box">
+                  <img src={profileImg} alt="Shubhi - Full Stack Developer" />
+                  <div className="profile-img-overlay"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating Glass Badges */}
+            <div className="floating-badge badge-top">
+              <span className="status-indicator">
+                <span className="status-dot"></span>
+                <span className="status-ping"></span>
+              </span>
+              <span className="status-text">Available for Opportunities</span>
+            </div>
+
+            <div className="floating-badge badge-bottom-left">
+              <span className="badge-icon">
+                <FaCode />
+              </span>
+              <div className="badge-details">
+                <strong>Full Stack</strong>
+                <small>React & Backend</small>
+              </div>
+            </div>
+
+            <div className="floating-badge badge-bottom-right">
+              <span className="badge-icon red-accent">
+                <FaRocket />
+              </span>
+              <div className="badge-details">
+                <strong>AI & Web</strong>
+                <small>Smart Solutions</small>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className="scroll">Scroll ↓</div>
-
     </section>
   );
 }
